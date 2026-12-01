@@ -49,8 +49,10 @@
       </div>
       <label>한국어 뜻 / 질문<input id="prompt" placeholder="예: 약속"></label>
       <label>일본어 정답<input id="answer" placeholder="예: 約束"></label>
+      <label>읽는 법 (선택)<input id="reading" placeholder="예: やくそく"><span class="field-help">한자 발음을 지정하고 싶을 때 히라가나로 입력하세요.</span></label>
+      <button class="btn outline full" type="button" id="preview-pronunciation">🔊 발음 미리 듣기</button>
       <label>메모 / 예문 (선택)<textarea id="note" rows="4" placeholder="발음, 예문, 활용법 등을 적어두세요."></textarea></label>
-      <p class="hint">복수 정답은 | 로 구분하세요. 예: 友達|友だち</p>
+      <p class="hint">읽는 법을 비워두면 일본어 정답을 그대로 읽어요. 복수 정답은 | 로 구분하세요. 예: 友達|友だち</p>
       <button class="btn primary full" id="save-entry">학습 항목 저장</button>
     </section>
 
@@ -79,6 +81,9 @@
         <h3>데이터 백업</h3><p>JSON 파일로 내보내거나 이전 백업을 가져올 수 있어요.</p>
         <button class="btn outline full" id="export-data">학습 데이터 내보내기</button>
         <label class="file-label">백업 파일 가져오기<input id="import-file" type="file" accept="application/json,.json"></label>
+      </div>
+      <div class="settings-card">
+        <h3>일본어 발음 설정</h3><p>발음은 iPhone의 일본어 음성(TTS)을 사용합니다. 발음이 나오지 않으면 iPhone 설정에서 일본어 음성을 다운로드해 주세요.</p>
       </div>
       <div class="settings-card">
         <h3>홈 화면에 추가하기</h3>
