@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18283f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="나의 일본어">
+  <meta name="description" content="내가 직접 등록한 일본어 어휘와 문법을 매일 복습하는 개인 학습장">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>나의 일본어 학습장</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="brand">今日の日本語</div><div class="brand-sub">나의 일본어 학습장</div></div>
+    <div class="brand-icon">あ</div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="eyebrow">MY JAPANESE NOTE</div>
+        <h1>오늘도 한 걸음,<br>일본어 공부하기</h1>
+        <p>내가 저장한 표현으로 매일 가볍게 복습해요.</p>
+        <button class="btn primary full" id="start-all">랜덤 테스트 시작　→</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-total">0</b><span>전체 항목</span></div>
+        <div class="stat"><b id="stat-wrong">0</b><span>오답 항목</span></div>
+        <div class="stat"><b id="stat-accuracy">0%</b><span>누적 정답률</span></div>
+      </div>
+      <h2>나의 학습장</h2>
+      <div class="menu-grid">
+        <button class="menu-card" data-go="library" data-filter="vocab"><span class="menu-icon">単</span><b>어휘</b><strong id="vocab-count">0개</strong><small>단어와 뜻 정리</small></button>
+        <button class="menu-card" data-go="library" data-filter="grammar"><span class="menu-icon">文</span><b>문법</b><strong id="grammar-count">0개</strong><small>문형과 활용 정리</small></button>
+        <button class="menu-card" data-go="wrong"><span class="menu-icon">↻</span><b>오답노트</b><strong id="wrong-count">0개</strong><small>틀린 항목 다시 공부</small></button>
+        <button class="menu-card" id="start-wrong"><span class="menu-icon">試</span><b>오답 재시험</b><strong>반복 복습</strong><small>오답만 골라서 시험</small></button>
+      </div>
+      <p class="tip">TIP · 정답을 여러 개 허용하려면 일본어 답안을 | 로 구분해 입력하세요. 예: 友達|友だち</p>
+    </section>
+
+    <section id="add" class="page">
+      <h1>새 항목 등록</h1><p class="desc">암기하고 싶은 단어 또는 문법을 직접 추가하세요.</p>
+      <div class="segmented" id="add-kind">
+        <button class="selected" data-kind="vocab">어휘</button><button data-kind="grammar">문법</button>
+      </div>
+      <label>한국어 뜻 / 질문<input id="prompt" placeholder="예: 약속"></label>
+      <label>일본어 정답<input id="answer" placeholder="예: 約束"></label>
+      <label>메모 / 예문 (선택)<textarea id="note" rows="4" placeholder="발음, 예문, 활용법 등을 적어두세요."></textarea></label>
+      <p class="hint">복수 정답은 | 로 구분하세요. 예: 友達|友だち</p>
+      <button class="btn primary full" id="save-entry">학습 항목 저장</button>
+    </section>
+
+    <section id="library" class="page">
+      <h1>나의 학습장</h1><p class="desc">등록한 단어와 문법을 확인하세요.</p>
+      <div class="segmented" id="library-filter">
+        <button class="selected" data-filter="all">전체</button><button data-filter="vocab">어휘</button><button data-filter="grammar">문법</button>
+      </div>
+      <button class="btn outline full" id="quiz-library">현재 목록으로 시험 보기</button>
+      <div id="library-list" class="entry-list"></div>
+    </section>
+
+    <section id="wrong" class="page">
+      <h1>오답노트</h1><p class="desc">한 번이라도 틀린 항목을 모았어요.</p>
+      <button class="btn outline full" id="quiz-wrong">오답만 재시험</button>
+      <div id="wrong-list" class="entry-list"></div>
+    </section>
+
+    <section id="quiz" class="page">
+      <div id="quiz-content"></div>
+    </section>
+
+    <section id="settings" class="page">
+      <h1>설정 및 백업</h1><p class="desc">학습 데이터는 이 기기의 브라우저에 저장됩니다.</p>
+      <div class="settings-card">
+        <h3>데이터 백업</h3><p>JSON 파일로 내보내거나 이전 백업을 가져올 수 있어요.</p>
+        <button class="btn outline full" id="export-data">학습 데이터 내보내기</button>
+        <label class="file-label">백업 파일 가져오기<input id="import-file" type="file" accept="application/json,.json"></label>
+      </div>
+      <div class="settings-card">
+        <h3>홈 화면에 추가하기</h3>
+        <p>iPhone Safari에서 공유 버튼을 누른 뒤 <b>홈 화면에 추가</b>를 선택하세요.</p>
+      </div>
+      <div class="settings-card warning">
+        <h3>주의</h3><p>브라우저 데이터 삭제 또는 웹앱 제거 시 학습 자료가 사라질 수 있어요. 주기적으로 백업해 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="home"><span>⌂</span>홈</button>
+    <button class="nav-item" data-page="add"><span>＋</span>등록</button>
+    <button class="nav-item" data-page="library"><span>▤</span>목록</button>
+    <button class="nav-item" data-page="wrong"><span>↻</span>오답</button>
+    <button class="nav-item" data-page="settings"><span>⚙</span>설정</button>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
